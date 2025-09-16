@@ -1,0 +1,27 @@
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: wisecow-zero-trust
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: wisecow
+  file:
+    matchPaths:
+    - path: "/etc/ssl/certs/*"
+      type: "Allow"
+    - path: "/app/*"
+      type: "Allow"
+    - path: "/**"
+      type: "Block"
+  network:
+    matchProtocols:
+    - protocol: "tcp"
+      direction: "inbound"
+      port: 443
+      type: "Allow"
+    - protocol: "tcp"
+      direction: "inbound"
+      port: 5000
+      type: "Block"
